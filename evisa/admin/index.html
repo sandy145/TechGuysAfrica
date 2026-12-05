@@ -194,7 +194,7 @@
         <button class="modal-close" id="modalClose">✕</button>
       </div>
       <div class="modal-body">
-        <span class="pay-chip">✓ Payment confirmed</span>
+        <span class="pay-chip" id="dPayChip">✓ Payment confirmed</span>
         <div class="detail-grid">
           <div class="detail-field"><div class="k">Reference</div><div class="v" id="dRef">—</div></div>
           <div class="detail-field"><div class="k">Country / product</div><div class="v" id="dProduct">—</div></div>
@@ -350,6 +350,11 @@
     document.getElementById('dArrival').textContent = EVisaCore.formatDate(app.arrivalDate);
     document.getElementById('dDeparture').textContent = EVisaCore.formatDate(app.departureDate);
     document.getElementById('dAccom').textContent = app.accommodation || '—';
+    var payChip = document.getElementById('dPayChip');
+    var feeText = typeof app.fee === 'number' ? '$' + app.fee.toFixed(2) : 'amount on file';
+    payChip.textContent = app.paymentLabel
+      ? '✓ Paid ' + feeText + ' via ' + app.paymentLabel
+      : '✓ Payment confirmed';
     document.getElementById('dSubmitted').textContent = EVisaCore.formatDateTime(app.submittedAt);
     document.getElementById('dSlaDue').textContent = EVisaCore.formatDateTime(app.slaDueAt);
 
