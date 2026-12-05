@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Karibu eVisa — Digital Travel Authorization by Tech Guys Africa</title>
-<meta name="description" content="Karibu eVisa by Tech Guys Africa: a simple, secure way to apply for your African travel visa online. Check eligibility, submit documents, and track your application in one place.">
+<title>Akwaaba eVisa — Ghana Digital Travel Authorization by Tech Guys Africa</title>
+<meta name="description" content="Akwaaba eVisa by Tech Guys Africa: a simple, secure way to apply for your Ghana travel visa online. Check eligibility, submit documents, and track your application in one place.">
 <style>
   :root{
     --ink: #0f2b2a;
@@ -12,10 +12,12 @@
     --paper: #fbf7ee;
     --paper-dim: #f2ecdd;
     --line: #dcd3b9;
-    --teal: #0f6b64;
-    --teal-dark: #0a4a45;
-    --amber: #e8871e;
-    --amber-dark: #c66d0c;
+    --teal: #046a38;
+    --teal-dark: #00391e;
+    --amber: #fcd116;
+    --amber-dark: #d4a913;
+    --red: #ce1126;
+    --red-dark: #a30d1f;
     --white: #ffffff;
     --ok: #1a7f4e;
     --radius: 14px;
@@ -46,7 +48,7 @@
     border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
     font-family: inherit;
   }
-  .btn-primary{ background: var(--amber); color: var(--white); box-shadow: 0 6px 18px rgba(230,135,30,0.35); }
+  .btn-primary{ background: var(--amber); color: var(--teal-dark); box-shadow: 0 6px 18px rgba(212,169,19,0.4); }
   .btn-primary:hover{ background: var(--amber-dark); transform: translateY(-1px); }
   .btn-ghost{ background: transparent; color: var(--white); border-color: rgba(255,255,255,0.55); }
   .btn-ghost:hover{ background: rgba(255,255,255,0.12); }
@@ -146,7 +148,7 @@
   .feature-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
   .feature-card{ background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
   .feature-card .ico{
-    width:44px; height:44px; border-radius: 10px; background: rgba(230,135,30,0.12); color: var(--amber-dark);
+    width:44px; height:44px; border-radius: 10px; background: rgba(206,17,38,0.1); color: var(--red-dark);
     display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:14px;
   }
   .feature-card h4{ font-size:16px; margin-bottom:6px; }
@@ -195,7 +197,9 @@
   .quote-who .av{ width:36px; height:36px; border-radius:50%; background: var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
   .quote-who .name{ font-weight:700; font-size:13.5px; }
   .quote-who .role{ font-size:12px; color:var(--ink-soft); }
-  .stars{ color: var(--amber); font-size:13px; margin-bottom:10px; }
+  .stars{ color: var(--amber-dark); font-size:13px; margin-bottom:10px; }
+  .flag-bar{ height:6px; display:flex; }
+  .flag-bar span{ flex:1; }
 
   /* ===== FAQ ===== */
   .faq-list{ max-width: 760px; margin:0 auto; }
@@ -242,9 +246,11 @@
 </head>
 <body>
 
+  <div class="flag-bar"><span style="background:var(--red)"></span><span style="background:var(--amber)"></span><span style="background:var(--teal)"></span></div>
+
   <div class="topbar">
     <div class="wrap">
-      <span>Official digital travel-authorization portal operated by Tech Guys Africa Ltd.</span>
+      <span>Official Ghana digital travel-authorization portal operated by Tech Guys Africa Ltd.</span>
       <span><a href="#faq">Help &amp; FAQ</a> &nbsp;·&nbsp; <a href="#">Track an application</a></span>
     </div>
   </div>
@@ -253,11 +259,11 @@
     <div class="wrap">
       <nav class="main">
         <div class="brand">
-          <span class="mark">KV</span>
-          <span>Karibu eVisa<br><small>by Tech Guys Africa</small></span>
+          <span class="mark">AV</span>
+          <span>Akwaaba eVisa<br><small>Ghana · by Tech Guys Africa</small></span>
         </div>
         <ul>
-          <li><a href="#countries">Destinations</a></li>
+          <li><a href="#countries">Eligibility</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#apply">Apply</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -274,8 +280,8 @@
       <div class="wrap">
         <div class="hero-copy">
           <span class="pill">⚡ Most approvals in 48–72 hours</span>
-          <h1>Your African journey starts with one simple form.</h1>
-          <p class="lead">Karibu eVisa guides you through eligibility, document checks, and payment for your electronic travel authorization — built and supported by Tech Guys Africa, so you always know where your application stands.</p>
+          <h1>Akwaaba. Your Ghana journey starts with one simple form.</h1>
+          <p class="lead">Akwaaba eVisa guides you through eligibility, document checks, and payment for your Ghana electronic travel authorization — built and supported by Tech Guys Africa, so you always know where your application stands.</p>
           <div class="hero-ctas">
             <a href="#apply" class="btn btn-primary">Start my application →</a>
             <a href="#how" class="btn btn-ghost">See how it works</a>
@@ -288,8 +294,8 @@
         </div>
 
         <div class="lookup-card">
-          <h3>Do I need a visa?</h3>
-          <p class="sub">Tell us where you're from and where you're headed — we'll check the requirement for you.</p>
+          <h3>Do I need a Ghana visa?</h3>
+          <p class="sub">Tell us your nationality — we'll check the requirement for your trip to Ghana.</p>
           <div class="field">
             <label for="fromCountry">Your nationality</label>
             <select id="fromCountry">
@@ -305,15 +311,14 @@
             </select>
           </div>
           <div class="field">
-            <label for="toCountry">Destination</label>
-            <select id="toCountry">
-              <option value="">Select destination</option>
-              <option>Ghana</option>
-              <option>Kenya</option>
-              <option>Rwanda</option>
-              <option>Tanzania</option>
-              <option>Uganda</option>
-              <option>Senegal</option>
+            <label for="purposeCountry">Purpose of visit</label>
+            <select id="purposeCountry">
+              <option value="">Select purpose</option>
+              <option>Tourism</option>
+              <option>Business</option>
+              <option>Family visit</option>
+              <option>Conference / event</option>
+              <option>Transit</option>
             </select>
           </div>
           <button class="btn btn-primary btn-block" id="checkBtn" type="button">Check requirement</button>
@@ -325,13 +330,12 @@
 
   <div class="countries-strip" id="countries">
     <div class="wrap">
-      <span class="label">Available for</span>
-      <span class="flagchip"><span class="sw" style="background:#0f6b64"></span> Ghana</span>
-      <span class="flagchip"><span class="sw" style="background:#c62828"></span> Kenya</span>
-      <span class="flagchip"><span class="sw" style="background:#1e6b3c"></span> Rwanda</span>
-      <span class="flagchip"><span class="sw" style="background:#2a5fa5"></span> Tanzania</span>
-      <span class="flagchip"><span class="sw" style="background:#e8871e"></span> Uganda</span>
-      <span class="flagchip"><span class="sw" style="background:#6a4c93"></span> Senegal</span>
+      <span class="label">Common entry points</span>
+      <span class="flagchip"><span class="sw" style="background:#046a38"></span> Kotoka Intl. Airport, Accra</span>
+      <span class="flagchip"><span class="sw" style="background:#ce1126"></span> Kumasi Airport</span>
+      <span class="flagchip"><span class="sw" style="background:#fcd116"></span> Tema Port</span>
+      <span class="flagchip"><span class="sw" style="background:#046a38"></span> Aflao Border</span>
+      <span class="flagchip"><span class="sw" style="background:#ce1126"></span> Elubo Border</span>
     </div>
   </div>
 
@@ -340,13 +344,13 @@
       <div class="section-head">
         <span class="pill">How it works</span>
         <h2>Four steps. No queueing. No guesswork.</h2>
-        <p>We built Karibu eVisa to replace the embassy-visit routine with something you can finish from your phone, with clear status updates along the way.</p>
+        <p>We built Akwaaba eVisa to replace the embassy-visit routine with something you can finish from your phone, with clear status updates along the way.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="num">1</div>
           <h4>Check eligibility</h4>
-          <p>Enter your nationality and destination to confirm you qualify for an electronic travel authorization.</p>
+          <p>Enter your nationality and purpose of visit to confirm you qualify for a Ghana electronic travel authorization.</p>
         </div>
         <div class="step-card">
           <div class="num">2</div>
@@ -370,9 +374,9 @@
   <section style="background: var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
     <div class="wrap">
       <div class="section-head">
-        <span class="pill">Why Karibu eVisa</span>
-        <h2>Built by a team that knows African travel</h2>
-        <p>Tech Guys Africa has spent years building digital services across the continent. This is the application experience we wished existed.</p>
+        <span class="pill">Why Akwaaba eVisa</span>
+        <h2>Built by a team that knows Ghana travel</h2>
+        <p>Tech Guys Africa is based in Accra and has spent years building digital services for Ghana. This is the application experience we wished existed.</p>
       </div>
       <div class="feature-grid">
         <div class="feature-card">
@@ -383,7 +387,7 @@
         <div class="feature-card">
           <div class="ico">⏱️</div>
           <h4>Real turnaround times</h4>
-          <p>We show you the actual current processing window for your destination, not a vague "a few days."</p>
+          <p>We show you the actual current processing window for Ghana, not a vague "a few days."</p>
         </div>
         <div class="feature-card">
           <div class="ico">💬</div>
@@ -413,8 +417,8 @@
     <div class="wrap">
       <div class="section-head">
         <span class="pill">Apply now</span>
-        <h2>Start your electronic travel authorization</h2>
-        <p>This is a demo of the Karibu eVisa application flow. No real documents or payment are submitted on this page.</p>
+        <h2>Start your Ghana electronic travel authorization</h2>
+        <p>This is a demo of the Akwaaba eVisa application flow. No real documents or payment are submitted on this page.</p>
       </div>
 
       <div class="wizard-shell">
@@ -454,16 +458,16 @@
           <!-- Step 2 -->
           <div class="wiz-step" data-step="2">
             <div class="form-grid">
-              <div class="field"><label>Destination</label>
-                <select><option>Ghana</option><option>Kenya</option><option>Rwanda</option><option>Tanzania</option><option>Uganda</option><option>Senegal</option></select>
-              </div>
               <div class="field"><label>Purpose of visit</label>
                 <select><option>Tourism</option><option>Business</option><option>Family visit</option><option>Conference / event</option><option>Transit</option></select>
               </div>
+              <div class="field"><label>Port of entry</label>
+                <select><option>Kotoka International Airport, Accra</option><option>Kumasi Airport</option><option>Tema Port</option><option>Aflao Border</option><option>Elubo Border</option></select>
+              </div>
               <div class="field"><label>Planned arrival date</label><input type="date" required></div>
               <div class="field"><label>Planned departure date</label><input type="date" required></div>
-              <div class="field full"><label>Accommodation address during stay</label><input type="text" placeholder="Hotel name or host address"></div>
-              <div class="field full"><label>Have you visited this country in the last 12 months?</label>
+              <div class="field full"><label>Accommodation address during stay</label><input type="text" placeholder="Hotel name or host address in Ghana"></div>
+              <div class="field full"><label>Have you visited Ghana in the last 12 months?</label>
                 <select><option>No</option><option>Yes</option></select>
               </div>
             </div>
@@ -493,13 +497,14 @@
           <!-- Step 4 -->
           <div class="wiz-step" data-step="4">
             <h4 style="margin-bottom:14px;">Review your application</h4>
-            <div class="summary-row"><span class="k">Destination</span><span class="v" id="rvDest">—</span></div>
+            <div class="summary-row"><span class="k">Destination</span><span class="v">Ghana</span></div>
             <div class="summary-row"><span class="k">Purpose of visit</span><span class="v" id="rvPurpose">—</span></div>
+            <div class="summary-row"><span class="k">Port of entry</span><span class="v" id="rvPort">—</span></div>
             <div class="summary-row"><span class="k">Processing time</span><span class="v">Standard · 2–3 business days</span></div>
             <div class="total-box">
               <div>
                 <div style="font-size:13px; color:var(--ink-soft);">Government e-visa fee + service fee</div>
-                <div class="amt">$72.00</div>
+                <div class="amt">$150.00</div>
               </div>
               <button type="button" class="btn btn-primary" id="payBtn">Submit &amp; pay securely</button>
             </div>
@@ -515,7 +520,7 @@
               <div class="check">✓</div>
               <h3 style="margin-bottom:6px;">Application received</h3>
               <p style="color:var(--ink-soft); max-width:440px; margin:0 auto;">We've sent a confirmation to your email with your reference code. You can use it below to track review progress.</p>
-              <div class="ref-code">KV-GH-28471-DEMO</div>
+              <div class="ref-code">AV-GH-28471-DEMO</div>
             </div>
           </div>
 
@@ -538,18 +543,18 @@
       <div class="quote-grid">
         <div class="quote-card">
           <div class="stars">★★★★★</div>
-          <p>"I applied for my Ghana visa on a Tuesday night and had it by Thursday morning. The status tracker made it painless."</p>
+          <p>"I applied for my Ghana visa on a Tuesday night and landed at Kotoka by Saturday with the approval already in my inbox."</p>
           <div class="quote-who"><div class="av">JM</div><div><div class="name">Jonas M.</div><div class="role">Berlin, Germany</div></div></div>
         </div>
         <div class="quote-card">
           <div class="stars">★★★★★</div>
-          <p>"Support actually replied within the hour when my photo upload got flagged. Fixed it and moved on same day."</p>
+          <p>"Support actually replied within the hour when my photo upload got flagged. Fixed it and moved on same day, ahead of my Accra conference."</p>
           <div class="quote-who"><div class="av">PR</div><div><div class="name">Priya R.</div><div class="role">Toronto, Canada</div></div></div>
         </div>
         <div class="quote-card">
           <div class="stars">★★★★★</div>
-          <p>"Clear pricing up front, no surprise charges at the end. Exactly what I needed for a last-minute business trip."</p>
-          <div class="quote-who"><div class="av">TK</div><div><div class="name">Tunde K.</div><div class="role">Lagos, Nigeria</div></div></div>
+          <p>"Clear pricing up front, no surprise charges at the end. Exactly what I needed for a last-minute family trip home to Kumasi."</p>
+          <div class="quote-who"><div class="av">TK</div><div><div class="name">Tunde K.</div><div class="role">London, United Kingdom</div></div></div>
         </div>
       </div>
     </div>
@@ -563,16 +568,16 @@
       </div>
       <div class="faq-list">
         <div class="faq-item open">
-          <div class="faq-q"><span>Is Karibu eVisa a government website?</span><span class="chev">⌄</span></div>
-          <div class="faq-a">No. Karibu eVisa is an independent application-assistance service operated by Tech Guys Africa. We prepare, review, and submit your application and charge a service fee in addition to the government's own visa fee, which is itemized separately before you pay.</div>
+          <div class="faq-q"><span>Is Akwaaba eVisa a government website?</span><span class="chev">⌄</span></div>
+          <div class="faq-a">No. Akwaaba eVisa is an independent application-assistance service operated by Tech Guys Africa. We prepare, review, and submit your application to Ghana Immigration Service and charge a service fee in addition to the government's own visa fee, which is itemized separately before you pay.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>How long does approval take?</span><span class="chev">⌄</span></div>
-          <div class="faq-a">Most standard applications are processed in 48–72 hours. Rush processing is available for an additional fee on select destinations and is shown at checkout if offered for your route.</div>
+          <div class="faq-a">Most standard applications for Ghana are processed in 48–72 hours. Rush processing is available for an additional fee and is shown at checkout if offered for your nationality.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>What if my application is refused?</span><span class="chev">⌄</span></div>
-          <div class="faq-a">The government fee is non-refundable in case of refusal, as set by each country's immigration authority. Our service fee is refunded in full if a refusal results from an error on our part, such as an incorrect document review.</div>
+          <div class="faq-a">The government fee is non-refundable in case of refusal, as set by Ghana Immigration Service. Our service fee is refunded in full if a refusal results from an error on our part, such as an incorrect document review.</div>
         </div>
         <div class="faq-item">
           <div class="faq-q"><span>Can I correct a mistake after submitting?</span><span class="chev">⌄</span></div>
@@ -589,7 +594,7 @@
   <div class="cta-band">
     <div class="wrap">
       <h2>Ready when you are</h2>
-      <p>Start your application today and track every step until your travel authorization lands in your inbox.</p>
+      <p>Start your Ghana application today and track every step until your travel authorization lands in your inbox.</p>
       <a href="#apply" class="btn btn-primary">Start my application →</a>
     </div>
   </div>
@@ -598,16 +603,16 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <div class="foot-brand"><span class="mark" style="width:30px;height:30px;font-size:14px;">KV</span> Karibu eVisa</div>
-          <p style="max-width:280px; color:rgba(255,255,255,0.6);">An independent travel-document service by Tech Guys Africa, helping travelers apply for electronic visas across Africa with clarity and speed.</p>
+          <div class="foot-brand"><span class="mark" style="width:30px;height:30px;font-size:14px;">AV</span> Akwaaba eVisa</div>
+          <p style="max-width:280px; color:rgba(255,255,255,0.6);">An independent travel-document service by Tech Guys Africa, helping travelers apply for Ghana electronic visas with clarity and speed.</p>
         </div>
         <div>
-          <h5>Destinations</h5>
+          <h5>Visa types</h5>
           <ul>
-            <li><a href="#">Ghana eVisa</a></li>
-            <li><a href="#">Kenya eVisa</a></li>
-            <li><a href="#">Rwanda eVisa</a></li>
-            <li><a href="#">Tanzania eVisa</a></li>
+            <li><a href="#apply">Tourist eVisa</a></li>
+            <li><a href="#apply">Business eVisa</a></li>
+            <li><a href="#apply">Transit eVisa</a></li>
+            <li><a href="#apply">Conference / event eVisa</a></li>
           </ul>
         </div>
         <div>
@@ -628,7 +633,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 Tech Guys Africa Ltd. Karibu eVisa is an independent service, not affiliated with any government agency.</span>
+        <span>© 2026 Tech Guys Africa Ltd. Akwaaba eVisa is an independent service, not affiliated with the Government of Ghana.</span>
         <span>Made in Accra, Ghana</span>
       </div>
     </div>
@@ -642,13 +647,13 @@
   var result = document.getElementById('lookupResult');
   checkBtn.addEventListener('click', function(){
     var from = document.getElementById('fromCountry').value;
-    var to = document.getElementById('toCountry').value;
-    if(!from || !to){
-      result.textContent = 'Please select both your nationality and destination.';
+    var purpose = document.getElementById('purposeCountry').value;
+    if(!from || !purpose){
+      result.textContent = 'Please select both your nationality and purpose of visit.';
       result.className = 'lookup-result warn show';
       return;
     }
-    result.textContent = 'Good news — citizens of ' + from + ' are eligible for an electronic travel authorization to ' + to + '. Typical processing time: 2–3 business days.';
+    result.textContent = 'Good news — citizens of ' + from + ' are eligible for a Ghana electronic travel authorization for ' + purpose.toLowerCase() + '. Typical processing time: 2–3 business days.';
     result.className = 'lookup-result show';
   });
 
@@ -659,8 +664,8 @@
   var backBtn = document.getElementById('backBtn');
   var nextBtn = document.getElementById('nextBtn');
   var current = 1;
-  var destSelect = document.querySelectorAll('#wizForm select')[1];
-  var purposeSelect = document.querySelectorAll('#wizForm select')[2];
+  var purposeSelect = document.querySelectorAll('#wizForm select')[1];
+  var portSelect = document.querySelectorAll('#wizForm select')[2];
 
   function render(){
     steps.forEach(function(s){ s.classList.toggle('active', +s.dataset.step === current); });
@@ -671,9 +676,9 @@
     else if(current === 5){ nextBtn.style.display = 'none'; backBtn.style.display = 'none'; }
     else { nextBtn.style.display = ''; nextBtn.textContent = 'Continue →'; }
 
-    if(current === 4 && destSelect && purposeSelect){
-      document.getElementById('rvDest').textContent = destSelect.value;
+    if(current === 4 && purposeSelect && portSelect){
       document.getElementById('rvPurpose').textContent = purposeSelect.value;
+      document.getElementById('rvPort').textContent = portSelect.value;
     }
   }
 
