@@ -186,7 +186,7 @@
   /* ===== payment ===== */
   .pay-section{ margin-top:22px; }
   .pay-section > label{ display:block; font-size:12.5px; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px; }
-  .pm-grid{ display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin-bottom:16px; }
+  .pm-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:16px; }
   .pm-option{ display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; padding:12px 6px; border-radius:11px; border:1.5px solid var(--line); background:#fff; cursor:pointer; font-family:inherit; }
   .pm-option .pm-icon{ font-size:19px; }
   .pm-option .pm-label{ font-size:12.5px; font-weight:700; }
@@ -203,7 +203,7 @@
   .processing-overlay.show{ display:flex; }
   .spinner{ width:34px; height:34px; border-radius:50%; border:3.5px solid var(--line); border-top-color: var(--teal); animation: spin 0.8s linear infinite; }
   @keyframes spin{ to{ transform:rotate(360deg); } }
-  @media (max-width:640px){ .pm-grid{ grid-template-columns: repeat(3,1fr); } }
+  @media (max-width:640px){ .pm-grid{ grid-template-columns: repeat(2,1fr); } }
   .success-box{ text-align:center; padding: 20px 10px; }
   .success-box .check{
     width:64px; height:64px; border-radius:50%; background:#e3f6ea; color: var(--ok); font-size:30px;
@@ -537,7 +537,6 @@
                 <button type="button" class="pm-option" data-method="paypal"><span class="pm-icon">🅿️</span><span class="pm-label">PayPal</span><span class="pm-sub">&nbsp;</span></button>
                 <button type="button" class="pm-option" data-method="applepay"><span class="pm-icon">🍎</span><span class="pm-label">Apple Pay</span><span class="pm-sub">&nbsp;</span></button>
                 <button type="button" class="pm-option" data-method="googlepay"><span class="pm-icon">🔵</span><span class="pm-label">Google Pay</span><span class="pm-sub">&nbsp;</span></button>
-                <button type="button" class="pm-option" data-method="momo"><span class="pm-icon">📱</span><span class="pm-label">Mobile Money</span><span class="pm-sub">MTN · Vodafone</span></button>
               </div>
 
               <div class="pm-panel" data-panel="card">
@@ -560,16 +559,6 @@
 
               <div class="pm-panel" data-panel="googlepay" hidden>
                 <div class="pm-info"><span class="big-ico">🔵</span><span>Confirm with your device PIN or biometrics to pay <strong>$100.00</strong> with a card saved in Google Pay.</span></div>
-              </div>
-
-              <div class="pm-panel" data-panel="momo" hidden>
-                <div class="form-grid">
-                  <div class="field"><label>Mobile money network</label>
-                    <select name="payMomoNetwork"><option>MTN Mobile Money</option><option>Vodafone Cash</option><option>AirtelTigo Money</option></select>
-                  </div>
-                  <div class="field"><label>Mobile money number</label><input type="tel" name="payMomoNumber" placeholder="e.g. 024 123 4567"></div>
-                </div>
-                <div class="pm-badge">📩 We'll send a prompt to approve $100.00 on your phone</div>
               </div>
             </div>
 
@@ -771,14 +760,13 @@
   var selectedMethod = 'card';
   var PM_LABELS = {
     card: 'Card (Stripe)', paypal: 'PayPal', applepay: 'Apple Pay',
-    googlepay: 'Google Pay', momo: 'Mobile Money'
+    googlepay: 'Google Pay'
   };
   var PM_PROCESSING_TEXT = {
     card: 'Processing card payment via Stripe…',
     paypal: 'Connecting to PayPal…',
     applepay: 'Confirming with Apple Pay…',
-    googlepay: 'Confirming with Google Pay…',
-    momo: 'Waiting for mobile money approval…'
+    googlepay: 'Confirming with Google Pay…'
   };
   pmGrid.addEventListener('click', function(e){
     var opt = e.target.closest('.pm-option');
@@ -797,11 +785,6 @@
       var last4 = num.slice(-4) || '••••';
       return 'Card ending ' + last4 + ' (Stripe)';
     }
-    if(method === 'momo'){
-      var net = form.querySelector('[name=payMomoNetwork]').value;
-      var num2 = form.querySelector('[name=payMomoNumber]').value || '';
-      return net + ' (' + (num2.slice(-4) ? '•••' + num2.slice(-4) : 'pending') + ')';
-    }
     return PM_LABELS[method];
   }
 
@@ -814,10 +797,6 @@
       if(!name || num.length < 12 || !exp || cvc.length < 3){
         return 'Please complete all card fields.';
       }
-    }
-    if(method === 'momo'){
-      var momoNum = form.querySelector('[name=payMomoNumber]').value.trim();
-      if(!momoNum){ return 'Please enter your mobile money number.'; }
     }
     return null;
   }
