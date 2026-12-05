@@ -251,7 +251,7 @@
   <div class="topbar">
     <div class="wrap">
       <span>Official Ghana digital travel-authorization portal operated by Tech Guys Africa Ltd.</span>
-      <span><a href="#faq">Help &amp; FAQ</a> &nbsp;·&nbsp; <a href="#">Track an application</a></span>
+      <span><a href="#faq">Help &amp; FAQ</a> &nbsp;·&nbsp; <a href="track.html">Track an application</a></span>
     </div>
   </div>
 
@@ -269,7 +269,7 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="#apply" class="btn btn-ghost">Check status</a>
+          <a href="track.html" class="btn btn-ghost">Check status</a>
           <a href="#apply" class="btn btn-primary">Start application</a>
         </div>
         <button class="nav-toggle" aria-label="Menu">&#9776;</button>
@@ -444,14 +444,14 @@
           <!-- Step 1 -->
           <div class="wiz-step active" data-step="1">
             <div class="form-grid">
-              <div class="field"><label>Full name (as on passport)</label><input type="text" placeholder="e.g. Ama Owusu Boateng" required></div>
-              <div class="field"><label>Date of birth</label><input type="date" required></div>
-              <div class="field"><label>Passport number</label><input type="text" placeholder="e.g. P1234567" required></div>
-              <div class="field"><label>Passport expiry date</label><input type="date" required></div>
+              <div class="field"><label>Full name (as on passport)</label><input type="text" name="fullName" placeholder="e.g. Ama Owusu Boateng" required></div>
+              <div class="field"><label>Date of birth</label><input type="date" name="dob" required></div>
+              <div class="field"><label>Passport number</label><input type="text" name="passportNumber" placeholder="e.g. P1234567" required></div>
+              <div class="field"><label>Passport expiry date</label><input type="date" name="passportExpiry" required></div>
               <div class="field"><label>Nationality</label>
-                <select><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Germany</option><option>India</option><option>Australia</option></select>
+                <select name="nationality"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Germany</option><option>India</option><option>Australia</option></select>
               </div>
-              <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com" required></div>
+              <div class="field"><label>Email address</label><input type="email" name="email" placeholder="you@example.com" required></div>
             </div>
           </div>
 
@@ -459,16 +459,16 @@
           <div class="wiz-step" data-step="2">
             <div class="form-grid">
               <div class="field"><label>Purpose of visit</label>
-                <select><option>Tourism</option><option>Business</option><option>Family visit</option><option>Conference / event</option><option>Transit</option></select>
+                <select name="purpose"><option>Tourism</option><option>Business</option><option>Family visit</option><option>Conference / event</option><option>Transit</option></select>
               </div>
               <div class="field"><label>Port of entry</label>
-                <select><option>Kotoka International Airport, Accra</option><option>Kumasi Airport</option><option>Tema Port</option><option>Aflao Border</option><option>Elubo Border</option></select>
+                <select name="portOfEntry"><option>Kotoka International Airport, Accra</option><option>Kumasi Airport</option><option>Tema Port</option><option>Aflao Border</option><option>Elubo Border</option></select>
               </div>
-              <div class="field"><label>Planned arrival date</label><input type="date" required></div>
-              <div class="field"><label>Planned departure date</label><input type="date" required></div>
-              <div class="field full"><label>Accommodation address during stay</label><input type="text" placeholder="Hotel name or host address in Ghana"></div>
+              <div class="field"><label>Planned arrival date</label><input type="date" name="arrivalDate" required></div>
+              <div class="field"><label>Planned departure date</label><input type="date" name="departureDate" required></div>
+              <div class="field full"><label>Accommodation address during stay</label><input type="text" name="accommodation" placeholder="Hotel name or host address in Ghana"></div>
               <div class="field full"><label>Have you visited Ghana in the last 12 months?</label>
-                <select><option>No</option><option>Yes</option></select>
+                <select name="visitedBefore"><option>No</option><option>Yes</option></select>
               </div>
             </div>
           </div>
@@ -479,17 +479,17 @@
               <div class="doc-upload">
                 <div class="ico">🛂</div>
                 <div class="meta"><strong>Passport bio-data page</strong><span>Clear color photo or scan, JPG/PNG/PDF, under 5MB</span></div>
-                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" style="display:none;"></label>
+                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" name="docPassportBio" style="display:none;"></label>
               </div>
               <div class="doc-upload">
                 <div class="ico">🙂</div>
                 <div class="meta"><strong>Passport-style portrait photo</strong><span>Plain background, taken in the last 6 months</span></div>
-                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" style="display:none;"></label>
+                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" name="docPortrait" style="display:none;"></label>
               </div>
               <div class="doc-upload">
                 <div class="ico">✈️</div>
                 <div class="meta"><strong>Proof of onward or return travel</strong><span>Optional for most nationalities — we'll tell you if it's required</span></div>
-                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" style="display:none;"></label>
+                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" name="docOnwardTravel" style="display:none;"></label>
               </div>
             </div>
           </div>
@@ -519,8 +519,11 @@
             <div class="success-box">
               <div class="check">✓</div>
               <h3 style="margin-bottom:6px;">Application received</h3>
-              <p style="color:var(--ink-soft); max-width:440px; margin:0 auto;">We've sent a confirmation to your email with your reference code. You can use it below to track review progress.</p>
-              <div class="ref-code">AV-GH-28471-DEMO</div>
+              <p style="color:var(--ink-soft); max-width:440px; margin:0 auto;">We've sent a confirmation to your email with your reference code. Our back office reviews every application within 24 hours — use your reference code below to track the decision.</p>
+              <div class="ref-code" id="successRef">—</div>
+              <div style="margin-top:22px;">
+                <a href="track.html" id="trackLink" class="btn btn-primary">Track my application →</a>
+              </div>
             </div>
           </div>
 
@@ -620,7 +623,8 @@
           <ul>
             <li><a href="#">About Tech Guys Africa</a></li>
             <li><a href="#">Contact support</a></li>
-            <li><a href="#">Careers</a></li>
+            <li><a href="kenya.html">Kenya eTA</a></li>
+            <li><a href="admin/">Staff back office</a></li>
           </ul>
         </div>
         <div>
@@ -640,6 +644,8 @@
     <p class="disclaimer">This page is a demonstration interface. No real applications, documents, or payments are processed here.</p>
   </footer>
 
+<script src="assets/qrcode.js"></script>
+<script src="assets/evisa-core.js"></script>
 <script>
 (function(){
   // Eligibility lookup
@@ -694,6 +700,19 @@
       consent.focus();
       return;
     }
+    var form = document.getElementById('wizForm');
+    var data = {};
+    Array.prototype.forEach.call(form.querySelectorAll('[name]'), function(el){
+      if(el.type === 'file'){
+        data[el.name] = el.files && el.files[0] ? el.files[0].name : null;
+      } else {
+        data[el.name] = el.value;
+      }
+    });
+    data.fee = 150;
+    var app = EVisaCore.submitApplication('GH', data);
+    document.getElementById('successRef').textContent = app.ref;
+    document.getElementById('trackLink').href = 'track.html?ref=' + encodeURIComponent(app.ref);
     current = 5;
     render();
     document.querySelector('.wizard-shell').scrollIntoView({behavior:'smooth', block:'start'});

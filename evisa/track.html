@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your application — Tech Guys Africa Travel Docs</title>
+<meta name="description" content="Check the status of your Ghana eVisa or Kenya eTA application, and view or print your approved travel authorization certificate.">
+<style>
+  :root{
+    --ink: #16211f;
+    --ink-soft: #4c5a57;
+    --paper: #f6f4ee;
+    --paper-dim: #eceae1;
+    --line: #dcd8cc;
+    --navy: #16233b;
+    --navy-dark: #0c1526;
+    --accent: #d99a1b;
+    --white: #ffffff;
+    --ok: #1a7f4e;
+    --ok-bg: #e3f6ea;
+    --warn: #a3650c;
+    --warn-bg: #fdf1e0;
+    --bad: #a3251f;
+    --bad-bg: #fbe9e7;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(10,20,25,0.08);
+    --shadow-lg: 0 20px 50px rgba(10,20,25,0.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: var(--paper); line-height:1.55;
+  }
+  h1,h2,h3{ font-family: Georgia, "Times New Roman", serif; font-weight:700; margin:0 0 .4em 0; }
+  a{ color: var(--navy); }
+  .wrap{ max-width: 860px; margin:0 auto; padding: 0 24px; }
+  header.site{ background: var(--navy-dark); color:#fff; padding: 16px 0; }
+  header.site .wrap{ display:flex; align-items:center; justify-content:space-between; max-width:1120px; }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:Georgia,serif; font-weight:700; font-size:18px; }
+  .brand .mark{ width:30px; height:30px; border-radius:8px; background:var(--accent); color:#1a1200; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; }
+  header.site nav a{ color: rgba(255,255,255,0.78); font-size:14px; margin-left:20px; font-weight:600; }
+  header.site nav a:hover{ color:#fff; }
+
+  .hero{ padding: 48px 0 10px; text-align:center; }
+  .hero p{ color:var(--ink-soft); max-width:480px; margin:10px auto 0; font-size:15px; }
+
+  .lookup-box{ background:#fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; margin: 32px 0; }
+  .lookup-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .lookup-row .field{ flex:1; min-width:220px; }
+  label{ display:block; font-size:12.5px; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
+  input{ width:100%; padding:11px 13px; border-radius:10px; border:1.5px solid var(--line); font-size:14.5px; font-family:inherit; background: var(--paper); }
+  input:focus{ outline:none; border-color:var(--navy); }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:13px 24px; font-size:14.5px; font-weight:700; border:2px solid transparent; cursor:pointer; font-family:inherit; }
+  .btn-primary{ background: var(--navy-dark); color:#fff; }
+  .btn-primary:hover{ background:#000; }
+  .btn-outline{ background:transparent; border-color: var(--navy-dark); color: var(--navy-dark); }
+  .lookup-row .btn{ align-self:flex-end; margin-bottom:1px; }
+  .error-msg{ margin-top:14px; background:var(--bad-bg); color:var(--bad); padding:12px 14px; border-radius:10px; font-size:13.5px; display:none; }
+  .error-msg.show{ display:block; }
+
+  .result{ display:none; }
+  .result.show{ display:block; }
+
+  .status-banner{ display:flex; align-items:center; gap:14px; padding:20px 24px; border-radius: var(--radius); margin-bottom:22px; }
+  .status-banner .ic{ width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .status-banner.pending{ background: var(--warn-bg); color: var(--warn); }
+  .status-banner.pending .ic{ background:#fff; }
+  .status-banner.approved{ background: var(--ok-bg); color: var(--ok); }
+  .status-banner.approved .ic{ background:#fff; }
+  .status-banner.rejected{ background: var(--bad-bg); color: var(--bad); }
+  .status-banner.rejected .ic{ background:#fff; }
+  .status-banner h3{ margin:0 0 2px 0; font-size:17px; }
+  .status-banner p{ margin:0; font-size:13.5px; opacity:.9; }
+
+  .timeline{ display:flex; gap:0; margin: 20px 0 28px; }
+  .tl-step{ flex:1; text-align:center; position:relative; }
+  .tl-step .dot{ width:16px; height:16px; border-radius:50%; background:var(--line); margin:0 auto 8px; border:3px solid #fff; box-shadow:0 0 0 2px var(--line); }
+  .tl-step.done .dot{ background: var(--navy-dark); box-shadow:0 0 0 2px var(--navy-dark); }
+  .tl-step .lbl{ font-size:12px; font-weight:700; color:var(--ink-soft); }
+  .tl-step.done .lbl{ color:var(--ink); }
+  .tl-step:not(:last-child)::after{ content:''; position:absolute; top:7px; left:55%; width:90%; height:2px; background:var(--line); z-index:0; }
+  .tl-step.done:not(:last-child)::after{ background:var(--navy-dark); }
+
+  .cert{ background:#fff; border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow:hidden; border:1px solid var(--line); margin-bottom:24px; }
+  .cert-head{ padding:22px 28px; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .cert-head .ctitle{ font-family:Georgia,serif; font-size:19px; font-weight:700; }
+  .cert-head .csub{ font-size:12.5px; opacity:.85; }
+  .cert-ribbon{ background: var(--ok); color:#fff; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.06em; padding:6px 14px; border-radius:999px; }
+  .cert-body{ padding:26px 28px; display:grid; grid-template-columns: 1.4fr 1fr; gap:26px; }
+  .cert-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:14px 20px; }
+  .cert-field .k{ font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); font-weight:700; margin-bottom:3px; }
+  .cert-field .v{ font-size:14.5px; font-weight:600; }
+  .cert-qr{ display:flex; flex-direction:column; align-items:center; justify-content:center; border-left:1px dashed var(--line); padding-left:26px; }
+  .cert-qr svg{ width:130px; height:130px; }
+  .cert-qr .cap{ font-size:11px; color:var(--ink-soft); text-align:center; margin-top:8px; max-width:150px; }
+  .cert-foot{ padding:16px 28px; background: var(--paper-dim); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--ink-soft); border-top:1px solid var(--line); }
+  .cert-actions{ display:flex; gap:10px; margin-top: 4px; }
+
+  .reject-note{ background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 26px; margin-bottom:22px; }
+  .reject-note h4{ margin:0 0 8px; font-size:15px; }
+
+  footer.site{ background: var(--navy-dark); color: rgba(255,255,255,0.65); text-align:center; padding: 30px 0; font-size:12.5px; margin-top:40px; }
+  footer.site a{ color: rgba(255,255,255,0.85); }
+
+  @media print {
+    header.site, .hero, .lookup-box, footer.site, .cert-actions, .timeline, .status-banner { display:none !important; }
+    body{ background:#fff; }
+    .cert{ box-shadow:none; border:1px solid #999; }
+  }
+  @media (max-width: 640px){
+    .cert-body{ grid-template-columns: 1fr; }
+    .cert-qr{ border-left:none; border-top:1px dashed var(--line); padding-left:0; padding-top:20px; }
+    .cert-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap">
+      <div class="brand"><span class="mark">TG</span> Tech Guys Africa Travel Docs</div>
+      <nav>
+        <a href="index.html">Ghana eVisa</a>
+        <a href="kenya.html">Kenya eTA</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>Track your application</h1>
+      <p>Enter the reference code you received after submitting your Ghana eVisa or Kenya eTA application to check its status.</p>
+    </div>
+
+    <div class="lookup-box">
+      <div class="lookup-row">
+        <div class="field">
+          <label for="refInput">Reference code</label>
+          <input type="text" id="refInput" placeholder="e.g. AV-GH-28471 or KT-KE-38187">
+        </div>
+        <button class="btn btn-primary" id="lookupBtn" type="button">Check status</button>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <div class="result" id="result">
+
+      <!-- Pending -->
+      <div id="pendingView" style="display:none;">
+        <div class="status-banner pending">
+          <div class="ic">⏳</div>
+          <div>
+            <h3>Under review</h3>
+            <p id="pendingText"></p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-step done"><div class="dot"></div><div class="lbl">Received</div></div>
+          <div class="tl-step done"><div class="dot"></div><div class="lbl">Payment confirmed</div></div>
+          <div class="tl-step"><div class="dot"></div><div class="lbl">Back office review</div></div>
+          <div class="tl-step"><div class="dot"></div><div class="lbl">Decision</div></div>
+        </div>
+      </div>
+
+      <!-- Approved -->
+      <div id="approvedView" style="display:none;">
+        <div class="status-banner approved">
+          <div class="ic">✓</div>
+          <div>
+            <h3>Approved</h3>
+            <p id="approvedText"></p>
+          </div>
+        </div>
+        <div class="cert" id="certCard">
+          <div class="cert-head" id="certHead">
+            <div>
+              <div class="ctitle" id="certTitle">—</div>
+              <div class="csub" id="certSub">—</div>
+            </div>
+            <div class="cert-ribbon">Approved</div>
+          </div>
+          <div class="cert-body">
+            <div class="cert-grid">
+              <div class="cert-field"><div class="k">Traveler</div><div class="v" id="cName">—</div></div>
+              <div class="cert-field"><div class="k">Reference</div><div class="v" id="cRef">—</div></div>
+              <div class="cert-field"><div class="k">Passport no.</div><div class="v" id="cPassport">—</div></div>
+              <div class="cert-field"><div class="k">Nationality</div><div class="v" id="cNat">—</div></div>
+              <div class="cert-field"><div class="k">Purpose</div><div class="v" id="cPurpose">—</div></div>
+              <div class="cert-field"><div class="k">Port of entry</div><div class="v" id="cPort">—</div></div>
+              <div class="cert-field"><div class="k">Arrival</div><div class="v" id="cArrival">—</div></div>
+              <div class="cert-field"><div class="k">Departure</div><div class="v" id="cDeparture">—</div></div>
+              <div class="cert-field"><div class="k">Approved on</div><div class="v" id="cApprovedOn">—</div></div>
+              <div class="cert-field"><div class="k">Approved by</div><div class="v" id="cApprovedBy">—</div></div>
+            </div>
+            <div class="cert-qr">
+              <div id="qrHolder"></div>
+              <div class="cap">Scan at point of entry or exit to verify this authorization</div>
+            </div>
+          </div>
+          <div class="cert-foot">
+            <span>Reference <strong id="cRefFoot">—</strong> · Issued by Tech Guys Africa on behalf of the applicant</span>
+          </div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn btn-primary" id="printBtn" type="button">🖨️ Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <!-- Rejected -->
+      <div id="rejectedView" style="display:none;">
+        <div class="status-banner rejected">
+          <div class="ic">✕</div>
+          <div>
+            <h3>Not approved</h3>
+            <p id="rejectedText"></p>
+          </div>
+        </div>
+        <div class="reject-note">
+          <h4>Reason provided by the back office</h4>
+          <p id="rejectReason" style="color:var(--ink-soft); font-size:14px; margin:0;">—</p>
+          <p style="color:var(--ink-soft); font-size:13px; margin-top:14px;">You can correct the issue and submit a new application, or contact support if you believe this was an error.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">Tech Guys Africa Travel Docs — Ghana eVisa and Kenya eTA are independent application-assistance services, not affiliated with any government agency.</div>
+  </footer>
+
+<script src="assets/qrcode.js"></script>
+<script src="assets/evisa-core.js"></script>
+<script>
+(function(){
+  var COUNTRY_STYLE = {
+    GH: { grad: 'linear-gradient(135deg, #046a38, #00391e)', product: 'Ghana eVisa' },
+    KE: { grad: 'linear-gradient(135deg, #1a1a1a, #000000)', product: 'Kenya eTA' }
+  };
+
+  var refInput = document.getElementById('refInput');
+  var lookupBtn = document.getElementById('lookupBtn');
+  var errorMsg = document.getElementById('errorMsg');
+  var result = document.getElementById('result');
+  var pendingView = document.getElementById('pendingView');
+  var approvedView = document.getElementById('approvedView');
+  var rejectedView = document.getElementById('rejectedView');
+
+  function hoursLeftText(app){
+    var ms = new Date(app.slaDueAt).getTime() - Date.now();
+    if (ms <= 0) return 'Decision is overdue — our back office has been notified.';
+    var h = Math.floor(ms / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    return 'Expected decision within ' + h + 'h ' + m + 'm (24-hour SLA from submission).';
+  }
+
+  function show(view){
+    [pendingView, approvedView, rejectedView].forEach(function(v){ v.style.display = 'none'; });
+    view.style.display = 'block';
+    result.classList.add('show');
+  }
+
+  function renderApp(app){
+    errorMsg.classList.remove('show');
+    var style = COUNTRY_STYLE[app.countryCode] || COUNTRY_STYLE.GH;
+
+    if (app.status === 'pending'){
+      document.getElementById('pendingText').textContent =
+        'Application ' + app.ref + ' for ' + app.country + ' was received on ' + EVisaCore.formatDateTime(app.submittedAt) + '. ' + hoursLeftText(app);
+      show(pendingView);
+      return;
+    }
+
+    if (app.status === 'approved'){
+      document.getElementById('approvedText').textContent =
+        'Your ' + app.product + ' for ' + app.country + ' was approved on ' + EVisaCore.formatDateTime(app.decisionAt) + '. Present the certificate below, printed or on your phone, at your port of entry.';
+      document.getElementById('certHead').style.background = style.grad;
+      document.getElementById('certTitle').textContent = style.product;
+      document.getElementById('certSub').textContent = 'Electronic Travel Authorization Certificate';
+      document.getElementById('cName').textContent = app.fullName || '—';
+      document.getElementById('cRef').textContent = app.ref;
+      document.getElementById('cRefFoot').textContent = app.ref;
+      document.getElementById('cPassport').textContent = app.passportNumber || '—';
+      document.getElementById('cNat').textContent = app.nationality || '—';
+      document.getElementById('cPurpose').textContent = app.purpose || '—';
+      document.getElementById('cPort').textContent = app.portOfEntry || '—';
+      document.getElementById('cArrival').textContent = EVisaCore.formatDate(app.arrivalDate);
+      document.getElementById('cDeparture').textContent = EVisaCore.formatDate(app.departureDate);
+      document.getElementById('cApprovedOn').textContent = EVisaCore.formatDateTime(app.decisionAt);
+      document.getElementById('cApprovedBy').textContent = app.decisionBy || 'Back Office';
+      EVisaCore.renderQR(document.getElementById('qrHolder'), app.qrPayload || app.ref, 4);
+      show(approvedView);
+      return;
+    }
+
+    // rejected
+    document.getElementById('rejectedText').textContent =
+      'Your application ' + app.ref + ' for ' + app.country + ' was not approved on ' + EVisaCore.formatDateTime(app.decisionAt) + '.';
+    document.getElementById('rejectReason').textContent = app.decisionNote || 'No specific reason was recorded.';
+    show(rejectedView);
+  }
+
+  function lookup(){
+    var ref = refInput.value.trim();
+    if (!ref){
+      errorMsg.textContent = 'Please enter a reference code.';
+      errorMsg.classList.add('show');
+      result.classList.remove('show');
+      return;
+    }
+    var app = EVisaCore.getApplicationByRef(ref);
+    if (!app){
+      errorMsg.textContent = 'We could not find an application with that reference code. Double-check it and try again.';
+      errorMsg.classList.add('show');
+      result.classList.remove('show');
+      return;
+    }
+    renderApp(app);
+  }
+
+  lookupBtn.addEventListener('click', lookup);
+  refInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') lookup(); });
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  var params = new URLSearchParams(window.location.search);
+  var prefill = params.get('ref');
+  if (prefill){
+    refInput.value = prefill;
+    lookup();
+  }
+})();
+</script>
+</body>
+</html>
