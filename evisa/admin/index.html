@@ -158,11 +158,6 @@
           <button data-status="approved">Approved</button>
           <button data-status="rejected">Rejected</button>
         </div>
-        <select id="countryFilter">
-          <option value="all">All countries</option>
-          <option value="GH">Ghana</option>
-          <option value="KE">Kenya</option>
-        </select>
         <div class="spacer"></div>
         <input type="search" id="searchInput" placeholder="Search name or reference…">
       </div>
@@ -224,7 +219,6 @@
 <script>
 (function(){
   var currentStatusFilter = 'all';
-  var currentCountryFilter = 'all';
   var currentSearch = '';
   var activeRef = null;
   var staffName = sessionStorage.getItem('tga_staff_name');
@@ -252,12 +246,11 @@
 
   if (staffName) enterApp(staffName);
 
-  function countryColor(code){ return code === 'KE' ? '#000000' : '#046a38'; }
+  function countryColor(){ return '#046a38'; }
   function countryLabel(code){ var m = EVisaCore.COUNTRY_META[code]; return m ? m.name : code; }
 
   function matches(app){
     if (currentStatusFilter !== 'all' && app.status !== currentStatusFilter) return false;
-    if (currentCountryFilter !== 'all' && app.countryCode !== currentCountryFilter) return false;
     if (currentSearch){
       var q = currentSearch.toLowerCase();
       var hay = (app.ref + ' ' + (app.fullName||'')).toLowerCase();
@@ -316,10 +309,6 @@
     Array.prototype.forEach.call(document.querySelectorAll('#statusTabs button'), function(b){ b.classList.remove('active'); });
     btn.classList.add('active');
     currentStatusFilter = btn.getAttribute('data-status');
-    renderTable();
-  });
-  document.getElementById('countryFilter').addEventListener('change', function(e){
-    currentCountryFilter = e.target.value;
     renderTable();
   });
   document.getElementById('searchInput').addEventListener('input', function(e){

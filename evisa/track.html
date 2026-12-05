@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Track your application — Tech Guys Africa Travel Docs</title>
-<meta name="description" content="Check the status of your Ghana eVisa or Kenya eTA application, and view or print your approved travel authorization certificate.">
+<meta name="description" content="Check the status of your Ghana eVisa application, and view or print your approved travel authorization certificate.">
 <style>
   :root{
     --ink: #16211f;
@@ -122,7 +122,6 @@
       <div class="brand"><span class="mark">TG</span> Tech Guys Africa Travel Docs</div>
       <nav>
         <a href="index.html">Ghana eVisa</a>
-        <a href="kenya.html">Kenya eTA</a>
       </nav>
     </div>
   </header>
@@ -130,14 +129,14 @@
   <div class="wrap">
     <div class="hero">
       <h1>Track your application</h1>
-      <p>Enter the reference code you received after submitting your Ghana eVisa or Kenya eTA application to check its status.</p>
+      <p>Enter the reference code you received after submitting your Ghana eVisa application to check its status.</p>
     </div>
 
     <div class="lookup-box">
       <div class="lookup-row">
         <div class="field">
           <label for="refInput">Reference code</label>
-          <input type="text" id="refInput" placeholder="e.g. AV-GH-28471 or KT-KE-38187">
+          <input type="text" id="refInput" placeholder="e.g. AV-GH-28471">
         </div>
         <button class="btn btn-primary" id="lookupBtn" type="button">Check status</button>
       </div>
@@ -227,7 +226,7 @@
   </div>
 
   <footer class="site">
-    <div class="wrap">Tech Guys Africa Travel Docs — Ghana eVisa and Kenya eTA are independent application-assistance services, not affiliated with any government agency.</div>
+    <div class="wrap">Tech Guys Africa Travel Docs — Ghana eVisa is an independent application-assistance service, not affiliated with any government agency.</div>
   </footer>
 
 <script src="assets/qrcode.js"></script>
@@ -235,8 +234,7 @@
 <script>
 (function(){
   var COUNTRY_STYLE = {
-    GH: { grad: 'linear-gradient(135deg, #046a38, #00391e)', product: 'Ghana eVisa' },
-    KE: { grad: 'linear-gradient(135deg, #1a1a1a, #000000)', product: 'Kenya eTA' }
+    GH: { grad: 'linear-gradient(135deg, #046a38, #00391e)', product: 'Ghana eVisa' }
   };
 
   var refInput = document.getElementById('refInput');

@@ -10,8 +10,7 @@
   var SLA_HOURS = 24;
 
   var COUNTRY_META = {
-    GH: { name: 'Ghana', product: 'eVisa', brand: 'Akwaaba eVisa', prefix: 'AV-GH' },
-    KE: { name: 'Kenya', product: 'eTA', brand: 'Karibu eTA', prefix: 'KT-KE' }
+    GH: { name: 'Ghana', product: 'eVisa', brand: 'Akwaaba eVisa', prefix: 'AV-GH' }
   };
 
   function load(key) {
