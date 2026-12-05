@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karibu eVisa — Digital Travel Authorization by Tech Guys Africa</title>
+<meta name="description" content="Karibu eVisa by Tech Guys Africa: a simple, secure way to apply for your African travel visa online. Check eligibility, submit documents, and track your application in one place.">
+<style>
+  :root{
+    --ink: #0f2b2a;
+    --ink-soft: #3a5452;
+    --paper: #fbf7ee;
+    --paper-dim: #f2ecdd;
+    --line: #dcd3b9;
+    --teal: #0f6b64;
+    --teal-dark: #0a4a45;
+    --amber: #e8871e;
+    --amber-dark: #c66d0c;
+    --white: #ffffff;
+    --ok: #1a7f4e;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15,43,42,0.08);
+    --shadow-lg: 0 20px 50px rgba(15,43,42,0.14);
+    font-size: 16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+  }
+  h1,h2,h3,h4{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    margin: 0 0 0.5em 0;
+    letter-spacing: -0.01em;
+  }
+  a{color: var(--teal-dark); text-decoration: none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width: 1120px; margin: 0 auto; padding: 0 24px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius: 999px; padding: 13px 26px; font-size: 15px; font-weight: 600;
+    border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    font-family: inherit;
+  }
+  .btn-primary{ background: var(--amber); color: var(--white); box-shadow: 0 6px 18px rgba(230,135,30,0.35); }
+  .btn-primary:hover{ background: var(--amber-dark); transform: translateY(-1px); }
+  .btn-ghost{ background: transparent; color: var(--white); border-color: rgba(255,255,255,0.55); }
+  .btn-ghost:hover{ background: rgba(255,255,255,0.12); }
+  .btn-outline{ background: transparent; color: var(--teal-dark); border-color: var(--teal); }
+  .btn-outline:hover{ background: rgba(15,107,100,0.08); }
+  .btn-block{ width:100%; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none !important; }
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; background: rgba(15,107,100,0.08);
+    color: var(--teal-dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    background: var(--teal-dark); color: rgba(255,255,255,0.85); font-size: 13px;
+    padding: 7px 0;
+  }
+  .topbar .wrap{ display:flex; justify-content:space-between; gap: 16px; flex-wrap:wrap; }
+  .topbar a{ color: rgba(255,255,255,0.85); }
+
+  /* ===== Header / Nav ===== */
+  header.site{
+    background: linear-gradient(160deg, var(--teal) 0%, var(--teal-dark) 70%);
+    color: var(--white);
+  }
+  nav.main{
+    display:flex; align-items:center; justify-content:space-between; padding: 18px 0;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family: Georgia, serif; font-weight:700; font-size: 21px; color: var(--white); }
+  .brand .mark{
+    width:34px; height:34px; border-radius: 9px; background: var(--amber);
+    display:flex; align-items:center; justify-content:center; font-family: Georgia, serif; font-weight:700; color:var(--teal-dark); font-size:16px;
+  }
+  .brand small{ display:block; font-family: inherit; font-weight:400; font-size:11px; letter-spacing:.06em; color: rgba(255,255,255,0.7); text-transform: uppercase; }
+  nav.main ul{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; }
+  nav.main ul a{ color: rgba(255,255,255,0.88); font-size:14.5px; font-weight:600; }
+  nav.main ul a:hover{ color: var(--white); }
+  .nav-actions{ display:flex; gap:12px; align-items:center; }
+  .nav-toggle{ display:none; background:none; border:none; color:#fff; font-size:26px; cursor:pointer; }
+
+  .hero{ padding: 56px 0 86px; position:relative; overflow:hidden; }
+  .hero .wrap{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items:center; }
+  .hero-copy .pill{ background: rgba(255,255,255,0.14); color:#fff; margin-bottom:18px; }
+  .hero-copy h1{ color:#fff; font-size: 42px; line-height:1.12; margin-bottom:18px; }
+  .hero-copy p.lead{ color: rgba(255,255,255,0.86); font-size:17px; max-width:480px; margin-bottom:28px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom: 26px;}
+  .hero-trust{ display:flex; gap:22px; flex-wrap:wrap; color: rgba(255,255,255,0.75); font-size: 13px; }
+  .hero-trust span{ display:flex; align-items:center; gap:7px; }
+  .dot-ok{ color:#9be6c6; }
+
+  /* lookup card */
+  .lookup-card{
+    background: var(--white); color: var(--ink); border-radius: var(--radius);
+    box-shadow: var(--shadow-lg); padding: 26px; position:relative;
+  }
+  .lookup-card h3{ font-size:18px; margin-bottom: 4px; }
+  .lookup-card .sub{ color: var(--ink-soft); font-size: 13.5px; margin-bottom:18px; }
+  .field{ margin-bottom: 14px; }
+  .field label{ display:block; font-size: 12.5px; font-weight:700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .field select, .field input{
+    width:100%; padding: 11px 13px; border-radius: 10px; border: 1.5px solid var(--line);
+    font-size: 14.5px; font-family: inherit; color: var(--ink); background: var(--paper);
+  }
+  .field select:focus, .field input:focus{ outline: none; border-color: var(--teal); }
+  .field-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lookup-result{
+    margin-top: 14px; padding: 13px 14px; border-radius: 10px; font-size: 13.5px;
+    background: #eef7ee; color: #1a5c38; border: 1px solid #c9e8cc; display:none;
+  }
+  .lookup-result.show{ display:block; }
+  .lookup-result.warn{ background:#fdf1e4; color:#7a4a0e; border-color:#f3d6ab; }
+
+  /* ===== logos / countries strip ===== */
+  .countries-strip{ background: var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding: 20px 0; }
+  .countries-strip .wrap{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; justify-content:center; }
+  .countries-strip .label{ font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; color: var(--ink-soft); font-weight:700; margin-right: 6px; }
+  .flagchip{ display:flex; align-items:center; gap:7px; font-size: 14px; font-weight:600; color: var(--ink-soft); }
+  .flagchip .sw{ width:22px; height:16px; border-radius:3px; display:inline-block; }
+
+  section{ padding: 72px 0; }
+  .section-head{ text-align:center; max-width:640px; margin: 0 auto 44px; }
+  .section-head .pill{ margin-bottom: 14px; }
+  .section-head h2{ font-size: 30px; }
+  .section-head p{ color: var(--ink-soft); font-size: 15.5px; }
+
+  /* ===== steps ===== */
+  .steps-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .step-card{ background: var(--white); border-radius: var(--radius); padding: 26px 22px; box-shadow: var(--shadow); position:relative; }
+  .step-card .num{
+    width:38px; height:38px; border-radius:50%; background: var(--teal); color:#fff; font-weight:700;
+    display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; margin-bottom: 16px;
+  }
+  .step-card h4{ font-size:16.5px; margin-bottom:8px; }
+  .step-card p{ font-size: 14px; color: var(--ink-soft); margin:0; }
+
+  /* ===== why / features ===== */
+  .feature-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .feature-card{ background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .feature-card .ico{
+    width:44px; height:44px; border-radius: 10px; background: rgba(230,135,30,0.12); color: var(--amber-dark);
+    display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:14px;
+  }
+  .feature-card h4{ font-size:16px; margin-bottom:6px; }
+  .feature-card p{ font-size:13.8px; color:var(--ink-soft); margin:0; }
+
+  /* ===== application wizard ===== */
+  .wizard-shell{ background: var(--white); border-radius: 18px; box-shadow: var(--shadow-lg); overflow:hidden; border:1px solid var(--line); }
+  .wizard-head{ background: var(--paper-dim); padding: 26px 32px; border-bottom:1px solid var(--line); }
+  .progress-track{ display:flex; gap:6px; margin-top:16px; }
+  .progress-seg{ flex:1; height:6px; border-radius:4px; background: var(--line); }
+  .progress-seg.done{ background: var(--teal); }
+  .progress-labels{ display:flex; justify-content:space-between; margin-top:10px; font-size:12px; color:var(--ink-soft); font-weight:600; }
+  .progress-labels span.active{ color: var(--teal-dark); }
+  .wizard-body{ padding: 32px; min-height: 320px; }
+  .wizard-foot{ padding: 20px 32px 28px; display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); }
+  .form-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-grid .full{ grid-column: 1 / -1; }
+  .wiz-step{ display:none; animation: fadein .25s ease; }
+  .wiz-step.active{ display:block; }
+  @keyframes fadein{ from{opacity:0; transform: translateY(6px);} to{opacity:1; transform:none;} }
+  .doc-upload{ border: 1.5px dashed var(--line); border-radius: 12px; padding: 18px; display:flex; align-items:center; gap:14px; }
+  .doc-upload .ico{ width:40px; height:40px; border-radius:50%; background: var(--paper-dim); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .doc-upload .meta{ flex:1; }
+  .doc-upload .meta strong{ display:block; font-size:14px; }
+  .doc-upload .meta span{ font-size:12.5px; color:var(--ink-soft); }
+  .doc-list{ display:grid; gap:12px; }
+  .summary-row{ display:flex; justify-content:space-between; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size:14px; }
+  .summary-row:last-child{ border-bottom:none; }
+  .summary-row .k{ color: var(--ink-soft); }
+  .summary-row .v{ font-weight:600; }
+  .total-box{ background: var(--paper-dim); border-radius: 12px; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+  .total-box .amt{ font-family: Georgia, serif; font-size:24px; color: var(--teal-dark); font-weight:700; }
+  .confirm-check{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--ink-soft); margin-top:18px; }
+  .success-box{ text-align:center; padding: 20px 10px; }
+  .success-box .check{
+    width:64px; height:64px; border-radius:50%; background:#e3f6ea; color: var(--ok); font-size:30px;
+    display:flex; align-items:center; justify-content:center; margin: 0 auto 18px;
+  }
+  .ref-code{ display:inline-block; background: var(--paper-dim); border-radius:8px; padding:8px 16px; font-family: Georgia, serif; font-weight:700; letter-spacing: .04em; margin-top:10px; }
+
+  /* ===== testimonials ===== */
+  .quote-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .quote-card{ background: var(--white); border-radius: var(--radius); padding:24px; box-shadow: var(--shadow); }
+  .quote-card p{ font-size: 14.5px; color: var(--ink); margin-bottom:16px; }
+  .quote-who{ display:flex; align-items:center; gap:10px; }
+  .quote-who .av{ width:36px; height:36px; border-radius:50%; background: var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .quote-who .name{ font-weight:700; font-size:13.5px; }
+  .quote-who .role{ font-size:12px; color:var(--ink-soft); }
+  .stars{ color: var(--amber); font-size:13px; margin-bottom:10px; }
+
+  /* ===== FAQ ===== */
+  .faq-list{ max-width: 760px; margin:0 auto; }
+  .faq-item{ border-bottom:1px solid var(--line); padding: 18px 0; }
+  .faq-q{ display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:700; font-size:15.5px; gap:12px; }
+  .faq-q .chev{ transition: transform .2s ease; color: var(--teal); flex-shrink:0; }
+  .faq-item.open .chev{ transform: rotate(180deg); }
+  .faq-a{ display:none; color: var(--ink-soft); font-size:14px; margin-top:10px; line-height:1.6; }
+  .faq-item.open .faq-a{ display:block; }
+
+  /* ===== CTA band ===== */
+  .cta-band{ background: linear-gradient(135deg, var(--teal-dark), var(--teal)); color:#fff; text-align:center; padding: 64px 0; }
+  .cta-band h2{ color:#fff; font-size:28px; }
+  .cta-band p{ color: rgba(255,255,255,0.82); max-width:520px; margin:0 auto 26px; }
+
+  footer.site{ background: #0b2524; color: rgba(255,255,255,0.75); padding: 56px 0 28px; font-size: 13.8px; }
+  .foot-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+  .foot-grid h5{ color:#fff; font-size: 13px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px; }
+  .foot-grid ul{ list-style:none; margin:0; padding:0; display:grid; gap:9px; }
+  .foot-grid ul a{ color: rgba(255,255,255,0.72); }
+  .foot-grid ul a:hover{ color:#fff; }
+  .foot-brand{ display:flex; align-items:center; gap:10px; margin-bottom:14px; color:#fff; font-family:Georgia,serif; font-weight:700; font-size:18px; }
+  .foot-bottom{ border-top: 1px solid rgba(255,255,255,0.12); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color: rgba(255,255,255,0.55); font-size:12.5px; }
+  .disclaimer{ max-width: 1120px; margin: 0 auto 0; padding: 0 24px 18px; font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  @media (max-width: 900px){
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .steps-grid{ grid-template-columns: 1fr 1fr; }
+    .feature-grid{ grid-template-columns: 1fr; }
+    .quote-grid{ grid-template-columns: 1fr; }
+    .foot-grid{ grid-template-columns: 1fr 1fr; }
+    nav.main ul{ display:none; }
+    .nav-toggle{ display:block; }
+    .form-grid{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px){
+    .hero-copy h1{ font-size: 32px; }
+    .steps-grid{ grid-template-columns: 1fr; }
+    .foot-grid{ grid-template-columns: 1fr; }
+    .field-row{ grid-template-columns: 1fr; }
+    .wizard-body, .wizard-head, .wizard-foot{ padding-left:20px; padding-right:20px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span>Official digital travel-authorization portal operated by Tech Guys Africa Ltd.</span>
+      <span><a href="#faq">Help &amp; FAQ</a> &nbsp;·&nbsp; <a href="#">Track an application</a></span>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap">
+      <nav class="main">
+        <div class="brand">
+          <span class="mark">KV</span>
+          <span>Karibu eVisa<br><small>by Tech Guys Africa</small></span>
+        </div>
+        <ul>
+          <li><a href="#countries">Destinations</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#apply">Apply</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#apply" class="btn btn-ghost">Check status</a>
+          <a href="#apply" class="btn btn-primary">Start application</a>
+        </div>
+        <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="pill">⚡ Most approvals in 48–72 hours</span>
+          <h1>Your African journey starts with one simple form.</h1>
+          <p class="lead">Karibu eVisa guides you through eligibility, document checks, and payment for your electronic travel authorization — built and supported by Tech Guys Africa, so you always know where your application stands.</p>
+          <div class="hero-ctas">
+            <a href="#apply" class="btn btn-primary">Start my application →</a>
+            <a href="#how" class="btn btn-ghost">See how it works</a>
+          </div>
+          <div class="hero-trust">
+            <span><span class="dot-ok">●</span> Bank-level encryption</span>
+            <span><span class="dot-ok">●</span> Human support, 7 days a week</span>
+            <span><span class="dot-ok">●</span> No hidden fees</span>
+          </div>
+        </div>
+
+        <div class="lookup-card">
+          <h3>Do I need a visa?</h3>
+          <p class="sub">Tell us where you're from and where you're headed — we'll check the requirement for you.</p>
+          <div class="field">
+            <label for="fromCountry">Your nationality</label>
+            <select id="fromCountry">
+              <option value="">Select your country</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Germany</option>
+              <option>Nigeria</option>
+              <option>India</option>
+              <option>Australia</option>
+              <option>South Africa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="toCountry">Destination</label>
+            <select id="toCountry">
+              <option value="">Select destination</option>
+              <option>Ghana</option>
+              <option>Kenya</option>
+              <option>Rwanda</option>
+              <option>Tanzania</option>
+              <option>Uganda</option>
+              <option>Senegal</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" id="checkBtn" type="button">Check requirement</button>
+          <div class="lookup-result" id="lookupResult"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="countries-strip" id="countries">
+    <div class="wrap">
+      <span class="label">Available for</span>
+      <span class="flagchip"><span class="sw" style="background:#0f6b64"></span> Ghana</span>
+      <span class="flagchip"><span class="sw" style="background:#c62828"></span> Kenya</span>
+      <span class="flagchip"><span class="sw" style="background:#1e6b3c"></span> Rwanda</span>
+      <span class="flagchip"><span class="sw" style="background:#2a5fa5"></span> Tanzania</span>
+      <span class="flagchip"><span class="sw" style="background:#e8871e"></span> Uganda</span>
+      <span class="flagchip"><span class="sw" style="background:#6a4c93"></span> Senegal</span>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="pill">How it works</span>
+        <h2>Four steps. No queueing. No guesswork.</h2>
+        <p>We built Karibu eVisa to replace the embassy-visit routine with something you can finish from your phone, with clear status updates along the way.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="num">1</div>
+          <h4>Check eligibility</h4>
+          <p>Enter your nationality and destination to confirm you qualify for an electronic travel authorization.</p>
+        </div>
+        <div class="step-card">
+          <div class="num">2</div>
+          <h4>Fill the form</h4>
+          <p>A short, guided application — passport details, trip dates, and purpose of visit. Takes about 10 minutes.</p>
+        </div>
+        <div class="step-card">
+          <div class="num">3</div>
+          <h4>Upload documents</h4>
+          <p>Passport bio-page photo and a recent portrait. We check file quality instantly so nothing gets rejected later.</p>
+        </div>
+        <div class="step-card">
+          <div class="num">4</div>
+          <h4>Pay &amp; track</h4>
+          <p>Secure card payment, then track your reference number right here until your authorization is issued by email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="pill">Why Karibu eVisa</span>
+        <h2>Built by a team that knows African travel</h2>
+        <p>Tech Guys Africa has spent years building digital services across the continent. This is the application experience we wished existed.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="ico">🔒</div>
+          <h4>Your data, protected</h4>
+          <p>Every submission is encrypted in transit and at rest. We never sell or share your documents with third parties.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ico">⏱️</div>
+          <h4>Real turnaround times</h4>
+          <p>We show you the actual current processing window for your destination, not a vague "a few days."</p>
+        </div>
+        <div class="feature-card">
+          <div class="ico">💬</div>
+          <h4>Support that answers</h4>
+          <p>Stuck on a field or a rejected document? Reach a real reviewer by chat or email — no call centers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ico">🧾</div>
+          <h4>Transparent pricing</h4>
+          <p>One service fee, shown before you pay. The government fee is itemized separately — always.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ico">📍</div>
+          <h4>Live tracking</h4>
+          <p>Follow your application from "received" to "issued" with your personal reference code, any time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="ico">🔁</div>
+          <h4>Free correction window</h4>
+          <p>Minor typo on your form? Fix it free within 24 hours of submission, before it reaches review.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="pill">Apply now</span>
+        <h2>Start your electronic travel authorization</h2>
+        <p>This is a demo of the Karibu eVisa application flow. No real documents or payment are submitted on this page.</p>
+      </div>
+
+      <div class="wizard-shell">
+        <div class="wizard-head">
+          <strong style="font-size:15px;">New application</strong>
+          <div class="progress-track">
+            <div class="progress-seg done" data-seg="1"></div>
+            <div class="progress-seg" data-seg="2"></div>
+            <div class="progress-seg" data-seg="3"></div>
+            <div class="progress-seg" data-seg="4"></div>
+          </div>
+          <div class="progress-labels">
+            <span class="active" data-label="1">Traveler details</span>
+            <span data-label="2">Trip information</span>
+            <span data-label="3">Documents</span>
+            <span data-label="4">Review &amp; pay</span>
+          </div>
+        </div>
+
+        <form id="wizForm">
+        <div class="wizard-body">
+
+          <!-- Step 1 -->
+          <div class="wiz-step active" data-step="1">
+            <div class="form-grid">
+              <div class="field"><label>Full name (as on passport)</label><input type="text" placeholder="e.g. Ama Owusu Boateng" required></div>
+              <div class="field"><label>Date of birth</label><input type="date" required></div>
+              <div class="field"><label>Passport number</label><input type="text" placeholder="e.g. P1234567" required></div>
+              <div class="field"><label>Passport expiry date</label><input type="date" required></div>
+              <div class="field"><label>Nationality</label>
+                <select><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Germany</option><option>India</option><option>Australia</option></select>
+              </div>
+              <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com" required></div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wiz-step" data-step="2">
+            <div class="form-grid">
+              <div class="field"><label>Destination</label>
+                <select><option>Ghana</option><option>Kenya</option><option>Rwanda</option><option>Tanzania</option><option>Uganda</option><option>Senegal</option></select>
+              </div>
+              <div class="field"><label>Purpose of visit</label>
+                <select><option>Tourism</option><option>Business</option><option>Family visit</option><option>Conference / event</option><option>Transit</option></select>
+              </div>
+              <div class="field"><label>Planned arrival date</label><input type="date" required></div>
+              <div class="field"><label>Planned departure date</label><input type="date" required></div>
+              <div class="field full"><label>Accommodation address during stay</label><input type="text" placeholder="Hotel name or host address"></div>
+              <div class="field full"><label>Have you visited this country in the last 12 months?</label>
+                <select><option>No</option><option>Yes</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wiz-step" data-step="3">
+            <div class="doc-list">
+              <div class="doc-upload">
+                <div class="ico">🛂</div>
+                <div class="meta"><strong>Passport bio-data page</strong><span>Clear color photo or scan, JPG/PNG/PDF, under 5MB</span></div>
+                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" style="display:none;"></label>
+              </div>
+              <div class="doc-upload">
+                <div class="ico">🙂</div>
+                <div class="meta"><strong>Passport-style portrait photo</strong><span>Plain background, taken in the last 6 months</span></div>
+                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" style="display:none;"></label>
+              </div>
+              <div class="doc-upload">
+                <div class="ico">✈️</div>
+                <div class="meta"><strong>Proof of onward or return travel</strong><span>Optional for most nationalities — we'll tell you if it's required</span></div>
+                <label class="btn btn-outline" style="cursor:pointer;">Choose file<input type="file" style="display:none;"></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="wiz-step" data-step="4">
+            <h4 style="margin-bottom:14px;">Review your application</h4>
+            <div class="summary-row"><span class="k">Destination</span><span class="v" id="rvDest">—</span></div>
+            <div class="summary-row"><span class="k">Purpose of visit</span><span class="v" id="rvPurpose">—</span></div>
+            <div class="summary-row"><span class="k">Processing time</span><span class="v">Standard · 2–3 business days</span></div>
+            <div class="total-box">
+              <div>
+                <div style="font-size:13px; color:var(--ink-soft);">Government e-visa fee + service fee</div>
+                <div class="amt">$72.00</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="payBtn">Submit &amp; pay securely</button>
+            </div>
+            <label class="confirm-check">
+              <input type="checkbox" required style="margin-top:3px;">
+              I confirm the information provided is accurate and matches my travel documents, and I understand that false information may result in refusal of entry.
+            </label>
+          </div>
+
+          <!-- Success -->
+          <div class="wiz-step" data-step="5">
+            <div class="success-box">
+              <div class="check">✓</div>
+              <h3 style="margin-bottom:6px;">Application received</h3>
+              <p style="color:var(--ink-soft); max-width:440px; margin:0 auto;">We've sent a confirmation to your email with your reference code. You can use it below to track review progress.</p>
+              <div class="ref-code">KV-GH-28471-DEMO</div>
+            </div>
+          </div>
+
+        </div>
+        <div class="wizard-foot">
+          <button type="button" class="btn btn-outline" id="backBtn" disabled>← Back</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Continue →</button>
+        </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--paper-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="pill">Travelers like you</span>
+        <h2>What applicants are saying</h2>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"I applied for my Ghana visa on a Tuesday night and had it by Thursday morning. The status tracker made it painless."</p>
+          <div class="quote-who"><div class="av">JM</div><div><div class="name">Jonas M.</div><div class="role">Berlin, Germany</div></div></div>
+        </div>
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"Support actually replied within the hour when my photo upload got flagged. Fixed it and moved on same day."</p>
+          <div class="quote-who"><div class="av">PR</div><div><div class="name">Priya R.</div><div class="role">Toronto, Canada</div></div></div>
+        </div>
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"Clear pricing up front, no surprise charges at the end. Exactly what I needed for a last-minute business trip."</p>
+          <div class="quote-who"><div class="av">TK</div><div><div class="name">Tunde K.</div><div class="role">Lagos, Nigeria</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="pill">Frequently asked</span>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q"><span>Is Karibu eVisa a government website?</span><span class="chev">⌄</span></div>
+          <div class="faq-a">No. Karibu eVisa is an independent application-assistance service operated by Tech Guys Africa. We prepare, review, and submit your application and charge a service fee in addition to the government's own visa fee, which is itemized separately before you pay.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>How long does approval take?</span><span class="chev">⌄</span></div>
+          <div class="faq-a">Most standard applications are processed in 48–72 hours. Rush processing is available for an additional fee on select destinations and is shown at checkout if offered for your route.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>What if my application is refused?</span><span class="chev">⌄</span></div>
+          <div class="faq-a">The government fee is non-refundable in case of refusal, as set by each country's immigration authority. Our service fee is refunded in full if a refusal results from an error on our part, such as an incorrect document review.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>Can I correct a mistake after submitting?</span><span class="chev">⌄</span></div>
+          <div class="faq-a">Yes — minor corrections (spelling, dates) are free within 24 hours of submission, as long as review hasn't started. After that, contact support and we'll advise the best path forward.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>How do I know my information is secure?</span><span class="chev">⌄</span></div>
+          <div class="faq-a">All data is transmitted over encrypted connections and stored with restricted access. We never sell your personal information, and documents are retained only as long as required to process and support your application.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <h2>Ready when you are</h2>
+      <p>Start your application today and track every step until your travel authorization lands in your inbox.</p>
+      <a href="#apply" class="btn btn-primary">Start my application →</a>
+    </div>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="foot-brand"><span class="mark" style="width:30px;height:30px;font-size:14px;">KV</span> Karibu eVisa</div>
+          <p style="max-width:280px; color:rgba(255,255,255,0.6);">An independent travel-document service by Tech Guys Africa, helping travelers apply for electronic visas across Africa with clarity and speed.</p>
+        </div>
+        <div>
+          <h5>Destinations</h5>
+          <ul>
+            <li><a href="#">Ghana eVisa</a></li>
+            <li><a href="#">Kenya eVisa</a></li>
+            <li><a href="#">Rwanda eVisa</a></li>
+            <li><a href="#">Tanzania eVisa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Tech Guys Africa</a></li>
+            <li><a href="#">Contact support</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Refund policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Tech Guys Africa Ltd. Karibu eVisa is an independent service, not affiliated with any government agency.</span>
+        <span>Made in Accra, Ghana</span>
+      </div>
+    </div>
+    <p class="disclaimer">This page is a demonstration interface. No real applications, documents, or payments are processed here.</p>
+  </footer>
+
+<script>
+(function(){
+  // Eligibility lookup
+  var checkBtn = document.getElementById('checkBtn');
+  var result = document.getElementById('lookupResult');
+  checkBtn.addEventListener('click', function(){
+    var from = document.getElementById('fromCountry').value;
+    var to = document.getElementById('toCountry').value;
+    if(!from || !to){
+      result.textContent = 'Please select both your nationality and destination.';
+      result.className = 'lookup-result warn show';
+      return;
+    }
+    result.textContent = 'Good news — citizens of ' + from + ' are eligible for an electronic travel authorization to ' + to + '. Typical processing time: 2–3 business days.';
+    result.className = 'lookup-result show';
+  });
+
+  // Wizard
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.wiz-step'));
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.progress-seg'));
+  var labels = Array.prototype.slice.call(document.querySelectorAll('.progress-labels span'));
+  var backBtn = document.getElementById('backBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var current = 1;
+  var destSelect = document.querySelectorAll('#wizForm select')[1];
+  var purposeSelect = document.querySelectorAll('#wizForm select')[2];
+
+  function render(){
+    steps.forEach(function(s){ s.classList.toggle('active', +s.dataset.step === current); });
+    segs.forEach(function(s){ s.classList.toggle('done', +s.dataset.seg <= Math.min(current,4)); });
+    labels.forEach(function(l){ l.classList.toggle('active', +l.dataset.label === Math.min(current,4)); });
+    backBtn.disabled = current === 1;
+    if(current === 4){ nextBtn.style.display = 'none'; }
+    else if(current === 5){ nextBtn.style.display = 'none'; backBtn.style.display = 'none'; }
+    else { nextBtn.style.display = ''; nextBtn.textContent = 'Continue →'; }
+
+    if(current === 4 && destSelect && purposeSelect){
+      document.getElementById('rvDest').textContent = destSelect.value;
+      document.getElementById('rvPurpose').textContent = purposeSelect.value;
+    }
+  }
+
+  nextBtn.addEventListener('click', function(){
+    if(current < 4){ current++; render(); }
+  });
+  backBtn.addEventListener('click', function(){
+    if(current > 1){ current--; render(); }
+  });
+  document.getElementById('payBtn').addEventListener('click', function(){
+    var consent = document.querySelector('.confirm-check input');
+    if(consent && !consent.checked){
+      consent.focus();
+      return;
+    }
+    current = 5;
+    render();
+    document.querySelector('.wizard-shell').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  render();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.querySelector('.faq-q').addEventListener('click', function(){
+      item.classList.toggle('open');
+    });
+  });
+
+  // File chooser labels
+  document.querySelectorAll('.doc-upload input[type=file]').forEach(function(input){
+    input.addEventListener('change', function(){
+      var label = input.closest('label');
+      var meta = input.closest('.doc-upload').querySelector('.meta span');
+      if(input.files && input.files[0]){
+        label.textContent = '✓ ' + input.files[0].name;
+        label.style.color = '#1a7f4e';
+        label.style.borderColor = '#1a7f4e';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
