@@ -1,5 +1,5 @@
 /*
-  Shared "back office" simulation for the Tech Guys Africa travel-document demo.
+  Shared "back office" simulation for the Region 17 Initiative travel-document demo.
   Everything lives in localStorage so the Apply pages, the Track page and the
   Admin dashboard all read/write the same data in this browser. There is no
   real server, email or payment behind this — it exists to demo the workflow.
